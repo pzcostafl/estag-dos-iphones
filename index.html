@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estag dos iPhones · Faria Lima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   ESTAG DOS IPHONES — FARIA LIMA
+   Para editar preços: procure "EDITAR PREÇO"
+   Para trocar fotos: procure "EDITAR FOTO"
+   ============================================= */
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0C0C0C;
+  --bg2:#111111;
+  --bg3:#181818;
+  --surface:#1C1C1C;
+  --surface2:#222222;
+  --yellow:#F5C518;
+  --yellow2:#E8B400;
+  --yellow-dim:rgba(245,197,24,0.08);
+  --yellow-border:rgba(245,197,24,0.22);
+  --white:#F0EDE6;
+  --muted:#888580;
+  --muted2:#555250;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+/* ─── BLOOMBERG BAR ─── */
+.bloomberg-bar{background:#000;border-bottom:2px solid #FF8000;padding:0;overflow:hidden;display:flex;align-items:stretch;}
+.bb-label{background:#FF8000;color:#000;font-family:monospace;font-size:0.7rem;font-weight:700;padding:0 1rem;display:flex;align-items:center;letter-spacing:0.08em;white-space:nowrap;flex-shrink:0;border-right:2px solid #cc6600;}
+.bb-scroll-wrap{overflow:hidden;flex:1;padding:0.42rem 0;}
+.bb-scroll{display:flex;gap:0;white-space:nowrap;animation:bbscroll 40s linear infinite;}
+@keyframes bbscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.bb-item{display:inline-flex;align-items:center;gap:0.4rem;padding:0 1.2rem;font-family:monospace;font-size:0.72rem;border-right:1px solid rgba(255,255,255,0.08);}
+.bb-ticker{color:#FF8000;font-weight:700;letter-spacing:0.05em;}
+.bb-price{color:#fff;font-weight:500;}
+.bb-up{color:#00C851;font-size:0.65rem;}
+.bb-dn{color:#FF4444;font-size:0.65rem;}
+.bb-sep{color:rgba(255,255,255,0.15);padding:0 0.6rem;font-size:0.8rem;}
+
+/* ─── ZONA DE ENTREGA ─── */
+.zona-section{padding:1.8rem 2.5rem;background:#111;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.zona-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.zona-label{font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--yellow);white-space:nowrap;flex-shrink:0;}
+.zona-places{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;}
+.zona-tag{background:var(--surface);border:1px solid var(--border2);border-radius:2px;padding:0.3rem 0.75rem;font-size:0.74rem;font-weight:500;color:var(--white);display:flex;align-items:center;gap:0.35rem;transition:border-color 0.2s;}
+.zona-tag:hover{border-color:var(--yellow);}
+.zona-dot{width:4px;height:4px;border-radius:50%;background:var(--yellow);flex-shrink:0;}
+.zona-etc{font-size:0.72rem;color:var(--muted);font-style:italic;}
+
+/* ─── NAV ─────────────────────────────────── */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2.5rem;
+  background:rgba(12,12,12,0.96);
+  border-bottom:1px solid var(--border2);
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(8px);
+}
+.logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--white);}
+.logo span{color:var(--yellow);}
+nav ul{list-style:none;display:flex;gap:2rem;}
+nav ul a{color:var(--muted);text-decoration:none;font-size:0.8rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+nav ul a:hover{color:var(--white);}
+.nav-wpp{
+  background:var(--yellow);color:#0C0C0C;
+  padding:0.5rem 1.2rem;border-radius:2px;
+  font-weight:700;font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;transition:background 0.2s;
+}
+.nav-wpp:hover{background:var(--yellow2);}
+
+/* ─── HERO ────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:flex-end;
+  padding:0 4rem 6rem;
+  overflow:hidden;
+  background:var(--bg);
+}
+
+/* CÉU COM GRADIENTE SUTIL */
+.hero-sky{
+  position:absolute;top:0;left:0;right:0;
+  height:55%;
+  background:linear-gradient(180deg,#0A0C14 0%,#0C0C0C 100%);
+  pointer-events:none;
+}
+
+/* SKYLINE SVG — ARRANHA-CÉUS */
+.skyline{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  width:100%;
+  pointer-events:none;
+}
+
+/* OVERLAY que funde o skyline com o conteúdo */
+.hero-fade{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 30%,
+    rgba(12,12,12,0.4) 55%,
+    rgba(12,12,12,0.85) 75%,
+    rgba(12,12,12,0.98) 92%,
+    #0C0C0C 100%
+  );
+  pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:2;max-width:700px;}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid var(--yellow-border);background:var(--yellow-dim);
+  padding:0.3rem 0.9rem;border-radius:2px;
+  font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:1.75rem;
+}
+.tag-dot{width:5px;height:5px;border-radius:50%;background:var(--yellow);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.8rem,5.5vw,5.2rem);
+  line-height:1.05;color:var(--white);
+  margin-bottom:1.25rem;letter-spacing:-0.01em;
+}
+.hero h1 em{font-style:italic;color:var(--yellow);}
+
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);line-height:1.8;
+  max-width:520px;margin-bottom:2.5rem;font-weight:300;
+}
+
+/* ROAST LINE */
+.hero-roast{
+  background:rgba(245,197,24,0.07);
+  border-left:3px solid var(--yellow);
+  padding:0.9rem 1.25rem;
+  margin-bottom:2.5rem;
+  max-width:560px;
+  border-radius:0 2px 2px 0;
+}
+.hero-roast p{
+  font-size:0.9rem;color:var(--white);line-height:1.6;font-style:italic;
+}
+.hero-roast span{color:var(--yellow);font-style:normal;font-weight:600;}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-yellow{
+  background:var(--yellow);color:#0C0C0C;
+  padding:0.9rem 2.2rem;border-radius:2px;
+  font-weight:700;font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;transition:background 0.2s,transform 0.15s;
+}
+.btn-yellow:hover{background:var(--yellow2);transform:translateY(-2px);}
+.btn-ghost{
+  background:transparent;color:var(--white);
+  padding:0.9rem 2.2rem;border-radius:2px;
+  font-weight:400;font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;border:1px solid var(--border2);
+  transition:border-color 0.2s,transform 0.15s;
+}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow);transform:translateY(-2px);}
+
+/* AVISO PAGAMENTO */
+.pagamento-aviso{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  margin-top:1.25rem;
+  font-size:0.75rem;color:var(--muted);font-weight:400;
+}
+.pagamento-aviso strong{color:var(--yellow);font-weight:600;}
+
+/* ─── STRIP TICKER ───────────────────────── */
+.strip{
+  background:var(--yellow);
+  padding:0.75rem 0;overflow:hidden;
+}
+.strip-inner{
+  display:flex;gap:0;white-space:nowrap;
+  animation:slide 25s linear infinite;
+}
+@keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.strip-item{
+  font-size:0.78rem;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;color:#0C0C0C;
+  padding:0 2rem;display:inline-flex;align-items:center;gap:1rem;
+}
+.strip-sep{opacity:0.35;}
+
+/* ─── SEÇÃO ROAST / PIADINHAS ────────────── */
+.roast-section{
+  padding:6rem 2.5rem;background:var(--bg2);
+  border-bottom:1px solid var(--border);
+}
+.roast-inner{max-width:1000px;margin:0 auto;}
+.sec-eyebrow{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;
+}
+.eyebrow-line{width:24px;height:1px;background:var(--yellow);display:inline-block;}
+.sec-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  color:var(--white);line-height:1.15;margin-bottom:3rem;
+}
+.sec-title em{font-style:italic;color:var(--yellow);}
+
+.roast-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:4px;overflow:hidden;
+}
+.roast-card{
+  background:var(--bg2);padding:2.25rem 2rem;
+  border-right:1px solid var(--border);
+  transition:background 0.2s;position:relative;overflow:hidden;
+}
+.roast-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--yellow);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.roast-card:hover::before{transform:scaleX(1);}
+.roast-card:last-child{border-right:none;}
+.roast-card:hover{background:var(--surface);}
+.roast-dept{
+  font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:0.75rem;
+}
+.roast-card p{
+  font-size:0.92rem;color:rgba(240,237,230,0.85);line-height:1.7;
+}
+.roast-card .punchline{
+  margin-top:0.75rem;color:var(--yellow);font-weight:500;font-style:italic;
+  font-size:0.88rem;
+}
+
+/* ─── PRODUTOS ───────────────────────────── */
+.produtos-section{padding:6rem 2.5rem;background:var(--bg);}
+.produtos-inner{max-width:1100px;margin:0 auto;}
+
+.prod-header-row{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2.5rem;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;gap:1rem;
+}
+.prod-header-left .sec-eyebrow{margin-bottom:0.75rem;}
+.prod-header-right{
+  font-size:0.78rem;color:var(--muted);text-align:right;
+  line-height:1.6;max-width:240px;
+}
+.prod-header-right strong{color:var(--yellow);}
+
+/* AVISO PAGAMENTO À VISTA */
+.aviso-avista{
+  display:flex;align-items:center;gap:0.75rem;
+  background:rgba(245,197,24,0.06);
+  border:1px solid var(--yellow-border);
+  border-radius:4px;padding:1rem 1.5rem;
+  margin-bottom:2rem;
+}
+.aviso-icon{font-size:1.2rem;}
+.aviso-text{font-size:0.82rem;color:var(--white);line-height:1.5;}
+.aviso-text strong{color:var(--yellow);}
+
+.prod-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:4px;overflow:hidden;
+  margin-bottom:2px;
+}
+
+.prod-card{
+  background:var(--bg2);display:flex;flex-direction:column;
+  transition:background 0.2s;
+}
+.prod-card:hover{background:var(--surface);}
+
+/* ══════════════════════════════════════════
+   EDITAR FOTO:
+   Substitua o conteúdo de .prod-photo por:
+   <img src="foto-do-produto.jpg" alt="Nome do produto">
+   
+   A imagem deve ter ~600x500px mínimo.
+   ══════════════════════════════════════════ */
+.prod-photo{
+  height:230px;
+  background:var(--surface);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.prod-photo img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+.prod-photo-placeholder{
+  display:flex;flex-direction:column;align-items:center;gap:0.75rem;
+}
+.photo-frame{
+  width:60px;height:60px;border:1.5px dashed var(--muted2);
+  border-radius:4px;display:flex;align-items:center;justify-content:center;
+}
+.photo-frame svg{width:28px;height:28px;stroke:var(--muted2);fill:none;stroke-width:1.5;}
+.photo-hint{font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted2);}
+
+.prod-badge-top{
+  position:absolute;top:12px;left:12px;
+  background:var(--yellow);color:#0C0C0C;
+  font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.25rem 0.6rem;border-radius:2px;
+}
+
+.prod-body{padding:1.5rem;flex:1;display:flex;flex-direction:column;}
+.prod-cat{
+  font-size:0.62rem;font-weight:700;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--yellow);margin-bottom:0.4rem;
+}
+.prod-name{
+  font-family:'DM Serif Display',serif;
+  font-size:1.15rem;color:var(--white);margin-bottom:0.4rem;line-height:1.2;
+}
+.prod-specs{
+  font-size:0.78rem;color:var(--muted);line-height:1.6;
+  font-weight:300;flex:1;margin-bottom:1rem;
+}
+
+/* ══════════════════════════════════════════
+   EDITAR PREÇO:
+   Encontre o produto abaixo e troque o
+   texto dentro de .prod-price pelo valor.
+   Ex: <span class="prod-price">R$ 7.499</span>
+   ══════════════════════════════════════════ */
+.prod-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:1rem;border-top:1px solid var(--border);
+}
+.prod-price-wrap{}
+.prod-price{
+  font-family:'DM Serif Display',serif;
+  font-size:1.4rem;color:var(--white);display:block;line-height:1;
+}
+.prod-price-note{
+  font-size:0.65rem;color:var(--muted);margin-top:3px;letter-spacing:0.04em;
+}
+.prod-wpp-btn{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  background:transparent;color:var(--yellow);
+  border:1px solid var(--yellow-border);
+  padding:0.5rem 1rem;border-radius:2px;
+  font-weight:600;font-size:0.75rem;letter-spacing:0.04em;
+  text-decoration:none;transition:all 0.2s;white-space:nowrap;
+}
+.prod-wpp-btn:hover{background:var(--yellow);color:#0C0C0C;}
+
+/* ─── BOTÃO WPP GRANDE ───────────────────── */
+.wpp-block{
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:4px;margin-top:1px;
+  padding:2.5rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.wpp-block-text h3{
+  font-family:'DM Serif Display',serif;
+  font-size:1.5rem;color:var(--white);margin-bottom:0.3rem;
+}
+.wpp-block-text h3 em{font-style:italic;color:var(--yellow);}
+.wpp-block-text p{font-size:0.85rem;color:var(--muted);font-weight:300;line-height:1.6;}
+.wpp-block-text .avista-note{
+  margin-top:0.5rem;font-size:0.78rem;
+  color:var(--yellow);font-weight:500;
+}
+.wpp-big{
+  display:inline-flex;align-items:center;gap:0.75rem;
+  background:#25D366;color:#fff;
+  padding:1.1rem 2.5rem;border-radius:2px;
+  font-weight:700;font-size:1rem;letter-spacing:0.04em;
+  text-decoration:none;flex-shrink:0;
+  transition:opacity 0.2s,transform 0.15s;
+}
+.wpp-big:hover{opacity:0.88;transform:translateY(-2px);}
+.wpp-big svg{width:22px;height:22px;fill:#fff;flex-shrink:0;}
+
+/* ─── PILARES ─────────────────────────────── */
+.pilares-section{
+  padding:6rem 2.5rem;background:var(--bg2);
+  border-top:1px solid var(--border);
+}
+.pilares-inner{max-width:1000px;margin:0 auto;}
+.pilares-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:3rem;
+}
+.pilar{
+  background:var(--bg2);padding:2rem 1.75rem;
+  border-right:1px solid var(--border);transition:background 0.2s;
+}
+.pilar:last-child{border-right:none;}
+.pilar:hover{background:var(--surface);}
+.pilar-num{
+  font-family:'DM Serif Display',serif;
+  font-size:2.5rem;color:var(--yellow);margin-bottom:0.75rem;line-height:1;
+}
+.pilar h3{font-size:0.92rem;font-weight:600;color:var(--white);margin-bottom:0.5rem;}
+.pilar p{font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+/* ─── CTA FINAL ──────────────────────────── */
+.cta-section{
+  padding:8rem 2.5rem;
+  background:var(--bg);
+  text-align:center;
+  border-top:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+
+/* Skyline menor no CTA */
+.cta-skyline{
+  position:absolute;bottom:0;left:0;right:0;
+  width:100%;pointer-events:none;
+  opacity:0.18;
+}
+
+.cta-section h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.2rem,5vw,4.5rem);
+  color:var(--white);line-height:1.08;margin-bottom:1.25rem;
+  position:relative;z-index:1;
+}
+.cta-section h2 em{font-style:italic;color:var(--yellow);}
+.cta-section p{
+  color:var(--muted);font-size:1rem;margin-bottom:0.75rem;
+  position:relative;z-index:1;font-weight:300;
+}
+.cta-avista{
+  font-size:0.82rem;color:var(--yellow);font-weight:500;
+  margin-bottom:2.5rem;position:relative;z-index:1;
+}
+
+/* ─── FOOTER ─────────────────────────────── */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:1.75rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--white);}
+.footer-logo span{color:var(--yellow);}
+footer p{font-size:0.72rem;color:var(--muted2);}
+
+/* ─── RESPONSIVO ─────────────────────────── */
+@media(max-width:768px){
+  nav ul{display:none;}
+  .hero{padding:0 1.5rem 4rem;}
+  .hero h1{font-size:2.4rem;}
+  .roast-section,.produtos-section,.pilares-section,.cta-section{padding:4rem 1.25rem;}
+  .wpp-block{flex-direction:column;}
+  .prod-header-right{text-align:left;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── BLOOMBERG TERMINAL BAR ─── -->
+<div class="bloomberg-bar">
+  <div class="bb-label">BLOOMBERG&nbsp;●&nbsp;LIVE</div>
+  <div class="bb-scroll-wrap">
+    <div class="bb-scroll">
+      <span class="bb-item"><span class="bb-ticker">AAPL</span><span class="bb-price">$299.24</span><span class="bb-up">▲+1.24%</span></span>
+      <span class="bb-item"><span class="bb-ticker">MSFT</span><span class="bb-price">$412.67</span><span class="bb-dn">▼-0.38%</span></span>
+      <span class="bb-item"><span class="bb-ticker">NVDA</span><span class="bb-price">$138.85</span><span class="bb-up">▲+2.11%</span></span>
+      <span class="bb-item"><span class="bb-ticker">GOOGL</span><span class="bb-price">$178.42</span><span class="bb-up">▲+0.72%</span></span>
+      <span class="bb-item"><span class="bb-ticker">AMZN</span><span class="bb-price">$246.00</span><span class="bb-up">▲+0.95%</span></span>
+      <span class="bb-item"><span class="bb-ticker">META</span><span class="bb-price">$689.50</span><span class="bb-up">▲+1.48%</span></span>
+      <span class="bb-item"><span class="bb-ticker">SOX</span><span class="bb-price">4.847</span><span class="bb-up">▲+1.83%</span></span>
+      <span class="bb-item"><span class="bb-ticker">HYPERSCALER</span><span class="bb-price">$312.40</span><span class="bb-up">▲+1.21%</span></span>
+      <span class="bb-sep">|</span>
+      <span class="bb-item"><span class="bb-ticker">iPHONE&nbsp;16&nbsp;PM&nbsp;(mercado)</span><span class="bb-price">R$&nbsp;9.299</span><span class="bb-dn">▲&nbsp;caro</span></span>
+      <span class="bb-item"><span class="bb-ticker">iPHONE&nbsp;16&nbsp;(mercado)</span><span class="bb-price">R$&nbsp;6.899</span><span class="bb-dn">▲&nbsp;caro</span></span>
+      <span class="bb-item"><span class="bb-ticker">ESTAG&nbsp;PRICE</span><span class="bb-price">ABAIXO&nbsp;DISSO</span><span class="bb-up">✓&nbsp;SEMPRE</span></span>
+      <span class="bb-sep">|</span>
+      <!-- loop duplicado -->
+      <span class="bb-item"><span class="bb-ticker">AAPL</span><span class="bb-price">$299.24</span><span class="bb-up">▲+1.24%</span></span>
+      <span class="bb-item"><span class="bb-ticker">MSFT</span><span class="bb-price">$412.67</span><span class="bb-dn">▼-0.38%</span></span>
+      <span class="bb-item"><span class="bb-ticker">NVDA</span><span class="bb-price">$138.85</span><span class="bb-up">▲+2.11%</span></span>
+      <span class="bb-item"><span class="bb-ticker">GOOGL</span><span class="bb-price">$178.42</span><span class="bb-up">▲+0.72%</span></span>
+      <span class="bb-item"><span class="bb-ticker">AMZN</span><span class="bb-price">$246.00</span><span class="bb-up">▲+0.95%</span></span>
+      <span class="bb-item"><span class="bb-ticker">META</span><span class="bb-price">$689.50</span><span class="bb-up">▲+1.48%</span></span>
+      <span class="bb-item"><span class="bb-ticker">SOX</span><span class="bb-price">4.847</span><span class="bb-up">▲+1.83%</span></span>
+      <span class="bb-item"><span class="bb-ticker">HYPERSCALER</span><span class="bb-price">$312.40</span><span class="bb-up">▲+1.21%</span></span>
+      <span class="bb-sep">|</span>
+      <span class="bb-item"><span class="bb-ticker">iPHONE&nbsp;16&nbsp;PM&nbsp;(mercado)</span><span class="bb-price">R$&nbsp;9.299</span><span class="bb-dn">▲&nbsp;caro</span></span>
+      <span class="bb-item"><span class="bb-ticker">iPHONE&nbsp;16&nbsp;(mercado)</span><span class="bb-price">R$&nbsp;6.899</span><span class="bb-dn">▲&nbsp;caro</span></span>
+      <span class="bb-item"><span class="bb-ticker">ESTAG&nbsp;PRICE</span><span class="bb-price">ABAIXO&nbsp;DISSO</span><span class="bb-up">✓&nbsp;SEMPRE</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NAV ──────────────────────────────── -->
+<nav>
+  <div class="logo">Estag dos <span>iPhones</span></div>
+  <ul>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#entrega">Entrega</a></li>
+    <li><a href="#por-que">Por que nós</a></li>
+  </ul>
+  <a href="https://wa.me/5511999999999" class="nav-wpp">Negociar agora</a>
+</nav>
+
+<!-- ─── HERO COM SKYLINE ─────────────────── -->
+<section class="hero">
+
+  <!-- Céu escuro no topo -->
+  <div class="hero-sky"></div>
+
+  <!-- SKYLINE DE ARRANHA-CÉUS SVG -->
+  <svg class="skyline" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- ══════════════════════════════════════════
+         SKYLINE CORPORATIVO — FARIA LIMA / SP
+         Prédios com fachada de vidro, mais visíveis
+         ══════════════════════════════════════════ -->
+
+    <!-- CÉU NOTURNO AZUL ESCURO -->
+    <rect x="0" y="0" width="1440" height="560" fill="#080D1A"/>
+    <!-- Neblina horizon -->
+    <rect x="0" y="380" width="1440" height="180" fill="#060A14" opacity="0.6"/>
+
+    <!-- ── CAMADA 1: prédios distantes (mais escuros, menores) ── -->
+    <rect x="0"    y="420" width="40"  height="140" fill="#1A2235"/>
+    <rect x="36"   y="400" width="28"  height="160" fill="#182030"/>
+    <rect x="60"   y="390" width="32"  height="170" fill="#1C2540"/>
+    <rect x="88"   y="430" width="22"  height="130" fill="#1A2235"/>
+    <rect x="106"  y="410" width="30"  height="150" fill="#182030"/>
+    <rect x="200"  y="400" width="35"  height="160" fill="#1C2540"/>
+    <rect x="230"  y="380" width="25"  height="180" fill="#1A2235"/>
+    <rect x="350"  y="415" width="30"  height="145" fill="#182030"/>
+    <rect x="376"  y="395" width="22"  height="165" fill="#1C2540"/>
+    <rect x="500"  y="420" width="32"  height="140" fill="#1A2235"/>
+    <rect x="528"  y="400" width="28"  height="160" fill="#182030"/>
+    <rect x="700"  y="390" width="40"  height="170" fill="#1C2540"/>
+    <rect x="736"  y="410" width="28"  height="150" fill="#1A2235"/>
+    <rect x="900"  y="395" width="36"  height="165" fill="#182030"/>
+    <rect x="932"  y="415" width="24"  height="145" fill="#1C2540"/>
+    <rect x="1100" y="410" width="32"  height="150" fill="#1A2235"/>
+    <rect x="1128" y="390" width="26"  height="170" fill="#182030"/>
+    <rect x="1300" y="420" width="38"  height="140" fill="#1C2540"/>
+    <rect x="1334" y="400" width="28"  height="160" fill="#1A2235"/>
+    <rect x="1380" y="390" width="60"  height="170" fill="#182030"/>
+
+    <!-- ── CAMADA 2: prédios médios ── -->
+    <!-- Prédio corporativo esq 1 — fachada de vidro escuro -->
+    <rect x="30"   y="340" width="55"  height="220" fill="#233050"/>
+    <rect x="32"   y="340" width="51"  height="218" fill="#1E2A46"/>
+    <!-- grade de vidro -->
+    <rect x="34"   y="345" width="10"  height="210" fill="#263660" opacity="0.8"/>
+    <rect x="46"   y="345" width="10"  height="210" fill="#263660" opacity="0.6"/>
+    <rect x="58"   y="345" width="10"  height="210" fill="#263660" opacity="0.8"/>
+    <rect x="70"   y="345" width="10"  height="210" fill="#263660" opacity="0.6"/>
+    <!-- janelas acesas -->
+    <rect x="35"   y="350" width="8"   height="5"   fill="rgba(245,197,24,0.7)"/>
+    <rect x="47"   y="350" width="8"   height="5"   fill="rgba(245,197,24,0.4)"/>
+    <rect x="59"   y="350" width="8"   height="5"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="71"   y="350" width="8"   height="5"   fill="rgba(245,197,24,0.3)"/>
+    <rect x="35"   y="363" width="8"   height="5"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="59"   y="363" width="8"   height="5"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="71"   y="363" width="8"   height="5"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="47"   y="376" width="8"   height="5"   fill="rgba(245,197,24,0.6)"/>
+    <rect x="71"   y="376" width="8"   height="5"   fill="rgba(245,197,24,0.35)"/>
+
+    <!-- Prédio corporativo esq 2 -->
+    <rect x="135"  y="310" width="65"  height="250" fill="#253355"/>
+    <rect x="137"  y="310" width="61"  height="248" fill="#202C4A"/>
+    <rect x="139"  y="315" width="12"  height="240" fill="#2A3865" opacity="0.75"/>
+    <rect x="153"  y="315" width="12"  height="240" fill="#2A3865" opacity="0.55"/>
+    <rect x="167"  y="315" width="12"  height="240" fill="#2A3865" opacity="0.75"/>
+    <rect x="181"  y="315" width="12"  height="240" fill="#2A3865" opacity="0.55"/>
+    <!-- janelas -->
+    <rect x="140"  y="320" width="10"  height="6"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="154"  y="320" width="10"  height="6"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="168"  y="320" width="10"  height="6"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="182"  y="320" width="10"  height="6"   fill="rgba(245,197,24,0.30)"/>
+    <rect x="140"  y="334" width="10"  height="6"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="154"  y="334" width="10"  height="6"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="182"  y="334" width="10"  height="6"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="140"  y="348" width="10"  height="6"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="168"  y="348" width="10"  height="6"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="154"  y="362" width="10"  height="6"   fill="rgba(245,197,24,0.70)"/>
+    <!-- antena -->
+    <rect x="165"  y="285" width="3"   height="25"  fill="#3A4A70"/>
+    <rect x="164"  y="308" width="5"   height="3"   fill="#2A3860"/>
+
+    <!-- ── CAMADA 3: TORRES PRINCIPAIS (bem visíveis) ── -->
+
+    <!-- TORRE A: esq-centro — arranha-céu escalonado estilo corporativo -->
+    <rect x="260"  y="180" width="90"  height="380" fill="#2C3D6A"/>
+    <!-- corpo principal -->
+    <rect x="262"  y="182" width="86"  height="376" fill="#253560"/>
+    <!-- fachada vidro em colunas -->
+    <rect x="264"  y="185" width="15"  height="370" fill="#2E4070" opacity="0.9"/>
+    <rect x="281"  y="185" width="15"  height="370" fill="#2A3A68" opacity="0.7"/>
+    <rect x="298"  y="185" width="15"  height="370" fill="#2E4070" opacity="0.9"/>
+    <rect x="315"  y="185" width="15"  height="370" fill="#2A3A68" opacity="0.7"/>
+    <rect x="332"  y="185" width="13"  height="370" fill="#2E4070" opacity="0.9"/>
+    <!-- recuo superior (setback) -->
+    <rect x="270"  y="180" width="70"  height="15"  fill="#324575"/>
+    <rect x="278"  y="165" width="54"  height="18"  fill="#2C3D6A"/>
+    <rect x="286"  y="148" width="38"  height="18"  fill="#253560"/>
+    <!-- antena central -->
+    <rect x="303"  y="110" width="4"   height="38"  fill="#3A507A"/>
+    <rect x="301"  y="108" width="8"   height="4"   fill="#2C3D6A"/>
+    <!-- janelas torre A -->
+    <rect x="266"  y="192" width="12"  height="7"   fill="rgba(245,197,24,0.80)"/>
+    <rect x="282"  y="192" width="12"  height="7"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="298"  y="192" width="12"  height="7"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="314"  y="192" width="12"  height="7"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="330"  y="192" width="10"  height="7"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="266"  y="208" width="12"  height="7"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="282"  y="208" width="12"  height="7"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="314"  y="208" width="12"  height="7"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="330"  y="208" width="10"  height="7"   fill="rgba(245,197,24,0.30)"/>
+    <rect x="266"  y="224" width="12"  height="7"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="298"  y="224" width="12"  height="7"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="314"  y="224" width="12"  height="7"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="282"  y="240" width="12"  height="7"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="330"  y="240" width="10"  height="7"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="266"  y="256" width="12"  height="7"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="298"  y="256" width="12"  height="7"   fill="rgba(245,197,24,0.70)"/>
+
+    <!-- TORRE B: prédio médio-alto esq -->
+    <rect x="390"  y="230" width="70"  height="330" fill="#283860"/>
+    <rect x="392"  y="232" width="66"  height="326" fill="#223258"/>
+    <rect x="394"  y="235" width="13"  height="320" fill="#2C3E6E" opacity="0.85"/>
+    <rect x="409"  y="235" width="13"  height="320" fill="#263868" opacity="0.65"/>
+    <rect x="424"  y="235" width="13"  height="320" fill="#2C3E6E" opacity="0.85"/>
+    <rect x="439"  y="235" width="13"  height="320" fill="#263868" opacity="0.65"/>
+    <!-- topo -->
+    <rect x="398"  y="228" width="60"  height="6"   fill="#304268"/>
+    <rect x="405"  y="220" width="46"  height="10"  fill="#283860"/>
+    <!-- janelas -->
+    <rect x="395"  y="240" width="11"  height="7"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="410"  y="240" width="11"  height="7"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="425"  y="240" width="11"  height="7"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="440"  y="240" width="11"  height="7"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="395"  y="256" width="11"  height="7"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="425"  y="256" width="11"  height="7"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="440"  y="256" width="11"  height="7"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="410"  y="272" width="11"  height="7"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="425"  y="272" width="11"  height="7"   fill="rgba(245,197,24,0.30)"/>
+
+    <!-- TORRE C: CENTRO-DOMINANTE — Torre principal estilo Faria Lima -->
+    <rect x="480"  y="100" width="120" height="460" fill="#304278"/>
+    <rect x="482"  y="102" width="116" height="456" fill="#2A3A6E"/>
+    <!-- fachada vidro -->
+    <rect x="484"  y="105" width="20"  height="450" fill="#344880" opacity="0.9"/>
+    <rect x="506"  y="105" width="20"  height="450" fill="#2E4278" opacity="0.7"/>
+    <rect x="528"  y="105" width="20"  height="450" fill="#344880" opacity="0.9"/>
+    <rect x="550"  y="105" width="20"  height="450" fill="#2E4278" opacity="0.7"/>
+    <rect x="572"  y="105" width="20"  height="450" fill="#344880" opacity="0.9"/>
+    <!-- setbacks (recuos escalonados) -->
+    <rect x="490"  y="100" width="100" height="12"  fill="#384E84"/>
+    <rect x="500"  y="88"  width="80"  height="14"  fill="#304278"/>
+    <rect x="510"  y="74"  width="60"  height="16"  fill="#2A3A6E"/>
+    <rect x="522"  y="60"  width="36"  height="16"  fill="#243266"/>
+    <!-- antena topo -->
+    <rect x="538"  y="20"  width="5"   height="40"  fill="#4A60A0"/>
+    <rect x="535"  y="18"  width="11"  height="5"   fill="#384E84"/>
+    <!-- luz de topo (aviso aereo) -->
+    <rect x="539"  y="18"  width="3"   height="3"   fill="rgba(255,80,80,0.9)"/>
+    <!-- janelas torre C - muitas fileiras -->
+    <rect x="486"  y="112" width="16"  height="8"   fill="rgba(245,197,24,0.85)"/>
+    <rect x="508"  y="112" width="16"  height="8"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="530"  y="112" width="16"  height="8"   fill="rgba(245,197,24,0.80)"/>
+    <rect x="552"  y="112" width="16"  height="8"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="574"  y="112" width="14"  height="8"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="486"  y="128" width="16"  height="8"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="508"  y="128" width="16"  height="8"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="530"  y="128" width="16"  height="8"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="574"  y="128" width="14"  height="8"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="486"  y="144" width="16"  height="8"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="552"  y="144" width="16"  height="8"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="574"  y="144" width="14"  height="8"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="508"  y="160" width="16"  height="8"   fill="rgba(245,197,24,0.80)"/>
+    <rect x="530"  y="160" width="16"  height="8"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="486"  y="176" width="16"  height="8"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="552"  y="176" width="16"  height="8"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="574"  y="176" width="14"  height="8"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="508"  y="192" width="16"  height="8"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="530"  y="192" width="16"  height="8"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="486"  y="208" width="16"  height="8"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="552"  y="208" width="16"  height="8"   fill="rgba(245,197,24,0.55)"/>
+
+    <!-- TORRE D: centro-dir — torre moderna com topo diferenciado -->
+    <rect x="640"  y="160" width="95"  height="400" fill="#2C3E70"/>
+    <rect x="642"  y="162" width="91"  height="396" fill="#263868"/>
+    <!-- fachada -->
+    <rect x="644"  y="165" width="16"  height="390" fill="#304478" opacity="0.88"/>
+    <rect x="662"  y="165" width="16"  height="390" fill="#2A3E70" opacity="0.68"/>
+    <rect x="680"  y="165" width="16"  height="390" fill="#304478" opacity="0.88"/>
+    <rect x="698"  y="165" width="16"  height="390" fill="#2A3E70" opacity="0.68"/>
+    <rect x="716"  y="165" width="14"  height="390" fill="#304478" opacity="0.88"/>
+    <!-- topo chanfrado -->
+    <rect x="650"  y="155" width="78"  height="10"  fill="#344A80"/>
+    <rect x="658"  y="142" width="62"  height="14"  fill="#2C3E70"/>
+    <rect x="668"  y="128" width="42"  height="16"  fill="#263868"/>
+    <!-- antena -->
+    <rect x="687"  y="90"  width="4"   height="38"  fill="#3E5490"/>
+    <rect x="685"  y="88"  width="8"   height="5"   fill="#304478"/>
+    <!-- janelas torre D -->
+    <rect x="646"  y="172" width="13"  height="8"   fill="rgba(245,197,24,0.80)"/>
+    <rect x="663"  y="172" width="13"  height="8"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="680"  y="172" width="13"  height="8"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="697"  y="172" width="13"  height="8"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="714"  y="172" width="12"  height="8"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="646"  y="188" width="13"  height="8"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="663"  y="188" width="13"  height="8"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="697"  y="188" width="13"  height="8"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="714"  y="188" width="12"  height="8"   fill="rgba(245,197,24,0.30)"/>
+    <rect x="680"  y="204" width="13"  height="8"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="646"  y="204" width="13"  height="8"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="663"  y="220" width="13"  height="8"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="697"  y="220" width="13"  height="8"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="714"  y="220" width="12"  height="8"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="646"  y="236" width="13"  height="8"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="680"  y="236" width="13"  height="8"   fill="rgba(245,197,24,0.45)"/>
+
+    <!-- TORRE E: dir-centro — prédio largo tipo laje corporativa -->
+    <rect x="780"  y="200" width="110" height="360" fill="#283A68"/>
+    <rect x="782"  y="202" width="106" height="356" fill="#223462"/>
+    <!-- dividido em duas torres gêmeas unidas -->
+    <rect x="784"  y="205" width="48"  height="350" fill="#2C3E72" opacity="0.9"/>
+    <rect x="836"  y="205" width="48"  height="350" fill="#2C3E72" opacity="0.9"/>
+    <!-- passagem central -->
+    <rect x="832"  y="205" width="8"   height="350" fill="#1C2A50"/>
+    <!-- fachada colunas -->
+    <rect x="785"  y="205" width="10"  height="348" fill="#304478" opacity="0.8"/>
+    <rect x="797"  y="205" width="10"  height="348" fill="#2A3E70" opacity="0.6"/>
+    <rect x="809"  y="205" width="10"  height="348" fill="#304478" opacity="0.8"/>
+    <rect x="821"  y="205" width="9"   height="348" fill="#2A3E70" opacity="0.6"/>
+    <rect x="837"  y="205" width="10"  height="348" fill="#304478" opacity="0.8"/>
+    <rect x="849"  y="205" width="10"  height="348" fill="#2A3E70" opacity="0.6"/>
+    <rect x="861"  y="205" width="10"  height="348" fill="#304478" opacity="0.8"/>
+    <rect x="873"  y="205" width="9"   height="348" fill="#2A3E70" opacity="0.6"/>
+    <!-- topo torres gêmeas -->
+    <rect x="786"  y="196" width="44"  height="8"   fill="#324680"/>
+    <rect x="838"  y="196" width="44"  height="8"   fill="#324680"/>
+    <rect x="793"  y="183" width="30"  height="14"  fill="#283A68"/>
+    <rect x="845"  y="183" width="30"  height="14"  fill="#283A68"/>
+    <!-- antenas gêmeas -->
+    <rect x="806"  y="152" width="4"   height="32"  fill="#3C5288"/>
+    <rect x="858"  y="152" width="4"   height="32"  fill="#3C5288"/>
+    <!-- janelas torre E -->
+    <rect x="786"  y="212" width="8"   height="6"   fill="rgba(245,197,24,0.80)"/>
+    <rect x="798"  y="212" width="8"   height="6"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="810"  y="212" width="8"   height="6"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="822"  y="212" width="7"   height="6"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="838"  y="212" width="8"   height="6"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="850"  y="212" width="8"   height="6"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="862"  y="212" width="8"   height="6"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="874"  y="212" width="7"   height="6"   fill="rgba(245,197,24,0.30)"/>
+    <rect x="786"  y="226" width="8"   height="6"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="810"  y="226" width="8"   height="6"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="838"  y="226" width="8"   height="6"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="862"  y="226" width="8"   height="6"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="798"  y="240" width="8"   height="6"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="822"  y="240" width="7"   height="6"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="850"  y="240" width="8"   height="6"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="874"  y="240" width="7"   height="6"   fill="rgba(245,197,24,0.35)"/>
+
+    <!-- TORRE F: dir-alta — segunda torre dominante -->
+    <rect x="940"  y="130" width="100" height="430" fill="#2E4275"/>
+    <rect x="942"  y="132" width="96"  height="426" fill="#28386C"/>
+    <!-- fachada vidro larga -->
+    <rect x="944"  y="135" width="18"  height="420" fill="#324880" opacity="0.9"/>
+    <rect x="964"  y="135" width="18"  height="420" fill="#2C4278" opacity="0.7"/>
+    <rect x="984"  y="135" width="18"  height="420" fill="#324880" opacity="0.9"/>
+    <rect x="1004" y="135" width="18"  height="420" fill="#2C4278" opacity="0.7"/>
+    <rect x="1024" y="135" width="14"  height="420" fill="#324880" opacity="0.9"/>
+    <!-- setbacks -->
+    <rect x="950"  y="126" width="86"  height="8"   fill="#364C84"/>
+    <rect x="960"  y="112" width="66"  height="16"  fill="#2E4275"/>
+    <rect x="972"  y="96"  width="42"  height="18"  fill="#28386C"/>
+    <!-- antena -->
+    <rect x="990"  y="56"  width="5"   height="40"  fill="#485E98"/>
+    <rect x="987"  y="54"  width="11"  height="6"   fill="#364C84"/>
+    <rect x="991"  y="52"  width="3"   height="3"   fill="rgba(255,80,80,0.85)"/>
+    <!-- janelas torre F -->
+    <rect x="946"  y="142" width="15"  height="8"   fill="rgba(245,197,24,0.85)"/>
+    <rect x="965"  y="142" width="15"  height="8"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="984"  y="142" width="15"  height="8"   fill="rgba(245,197,24,0.80)"/>
+    <rect x="1003" y="142" width="15"  height="8"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="1022" y="142" width="13"  height="8"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="946"  y="158" width="15"  height="8"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="965"  y="158" width="15"  height="8"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="1003" y="158" width="15"  height="8"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="1022" y="158" width="13"  height="8"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="984"  y="174" width="15"  height="8"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="946"  y="174" width="15"  height="8"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="1022" y="174" width="13"  height="8"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="965"  y="190" width="15"  height="8"   fill="rgba(245,197,24,0.80)"/>
+    <rect x="1003" y="190" width="15"  height="8"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="946"  y="206" width="15"  height="8"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="984"  y="206" width="15"  height="8"   fill="rgba(245,197,24,0.50)"/>
+    <rect x="1022" y="206" width="13"  height="8"   fill="rgba(245,197,24,0.70)"/>
+
+    <!-- TORRE G: extrema direita -->
+    <rect x="1090" y="220" width="80"  height="340" fill="#263868"/>
+    <rect x="1092" y="222" width="76"  height="336" fill="#213262"/>
+    <rect x="1094" y="225" width="14"  height="330" fill="#2C3E72" opacity="0.85"/>
+    <rect x="1110" y="225" width="14"  height="330" fill="#263870" opacity="0.65"/>
+    <rect x="1126" y="225" width="14"  height="330" fill="#2C3E72" opacity="0.85"/>
+    <rect x="1142" y="225" width="14"  height="330" fill="#263870" opacity="0.65"/>
+    <rect x="1156" y="218" width="12"  height="342" fill="#2C3E72" opacity="0.85"/>
+    <!-- topo -->
+    <rect x="1098" y="214" width="70"  height="8"   fill="#304480"/>
+    <rect x="1106" y="200" width="54"  height="16"  fill="#263868"/>
+    <rect x="1116" y="186" width="34"  height="16"  fill="#213262"/>
+    <rect x="1131" y="165" width="4"   height="22"  fill="#3A5090"/>
+    <!-- janelas -->
+    <rect x="1096" y="232" width="12"  height="7"   fill="rgba(245,197,24,0.78)"/>
+    <rect x="1112" y="232" width="12"  height="7"   fill="rgba(245,197,24,0.42)"/>
+    <rect x="1128" y="232" width="12"  height="7"   fill="rgba(245,197,24,0.72)"/>
+    <rect x="1144" y="232" width="12"  height="7"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="1158" y="232" width="10"  height="7"   fill="rgba(245,197,24,0.58)"/>
+    <rect x="1096" y="248" width="12"  height="7"   fill="rgba(245,197,24,0.38)"/>
+    <rect x="1128" y="248" width="12"  height="7"   fill="rgba(245,197,24,0.62)"/>
+    <rect x="1158" y="248" width="10"  height="7"   fill="rgba(245,197,24,0.45)"/>
+    <rect x="1112" y="264" width="12"  height="7"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="1144" y="264" width="12"  height="7"   fill="rgba(245,197,24,0.48)"/>
+
+    <!-- TORRE H: extrema direita 2 -->
+    <rect x="1200" y="250" width="65"  height="310" fill="#243066"/>
+    <rect x="1202" y="252" width="61"  height="306" fill="#1E2A60"/>
+    <rect x="1204" y="255" width="11"  height="300" fill="#283870" opacity="0.85"/>
+    <rect x="1217" y="255" width="11"  height="300" fill="#223268" opacity="0.65"/>
+    <rect x="1230" y="255" width="11"  height="300" fill="#283870" opacity="0.85"/>
+    <rect x="1243" y="255" width="11"  height="300" fill="#223268" opacity="0.65"/>
+    <rect x="1255" y="248" width="8"   height="312" fill="#283870" opacity="0.85"/>
+    <!-- topo -->
+    <rect x="1208" y="244" width="56"  height="8"   fill="#2C3C78"/>
+    <rect x="1215" y="232" width="42"  height="14"  fill="#243066"/>
+    <rect x="1226" y="212" width="4"   height="20"  fill="#384A88"/>
+    <!-- janelas -->
+    <rect x="1206" y="260" width="9"   height="6"   fill="rgba(245,197,24,0.75)"/>
+    <rect x="1219" y="260" width="9"   height="6"   fill="rgba(245,197,24,0.40)"/>
+    <rect x="1232" y="260" width="9"   height="6"   fill="rgba(245,197,24,0.68)"/>
+    <rect x="1245" y="260" width="9"   height="6"   fill="rgba(245,197,24,0.32)"/>
+    <rect x="1206" y="274" width="9"   height="6"   fill="rgba(245,197,24,0.42)"/>
+    <rect x="1232" y="274" width="9"   height="6"   fill="rgba(245,197,24,0.60)"/>
+    <rect x="1245" y="274" width="9"   height="6"   fill="rgba(245,197,24,0.48)"/>
+    <rect x="1219" y="288" width="9"   height="6"   fill="rgba(245,197,24,0.72)"/>
+
+    <!-- TORRE I: extrema direita extra -->
+    <rect x="1300" y="290" width="55"  height="270" fill="#22306A"/>
+    <rect x="1302" y="292" width="51"  height="266" fill="#1C2A64"/>
+    <rect x="1304" y="295" width="10"  height="260" fill="#263A74" opacity="0.85"/>
+    <rect x="1316" y="295" width="10"  height="260" fill="#20346C" opacity="0.65"/>
+    <rect x="1328" y="295" width="10"  height="260" fill="#263A74" opacity="0.85"/>
+    <rect x="1340" y="295" width="10"  height="260" fill="#20346C" opacity="0.65"/>
+    <rect x="1350" y="288" width="4"   height="4"   fill="#324480"/>
+    <!-- janelas -->
+    <rect x="1306" y="302" width="8"   height="6"   fill="rgba(245,197,24,0.70)"/>
+    <rect x="1318" y="302" width="8"   height="6"   fill="rgba(245,197,24,0.38)"/>
+    <rect x="1330" y="302" width="8"   height="6"   fill="rgba(245,197,24,0.62)"/>
+    <rect x="1342" y="302" width="8"   height="6"   fill="rgba(245,197,24,0.30)"/>
+    <rect x="1306" y="316" width="8"   height="6"   fill="rgba(245,197,24,0.48)"/>
+    <rect x="1330" y="316" width="8"   height="6"   fill="rgba(245,197,24,0.55)"/>
+    <rect x="1318" y="330" width="8"   height="6"   fill="rgba(245,197,24,0.65)"/>
+
+    <!-- Prédio extra dir-->
+    <rect x="1380" y="310" width="60"  height="250" fill="#202E66"/>
+    <rect x="1382" y="312" width="56"  height="246" fill="#1A2860"/>
+    <rect x="1384" y="315" width="10"  height="240" fill="#243270" opacity="0.8"/>
+    <rect x="1396" y="315" width="10"  height="240" fill="#1E2C68" opacity="0.6"/>
+    <rect x="1408" y="315" width="10"  height="240" fill="#243270" opacity="0.8"/>
+    <rect x="1420" y="315" width="10"  height="240" fill="#1E2C68" opacity="0.6"/>
+    <rect x="1386" y="320" width="8"   height="5"   fill="rgba(245,197,24,0.65)"/>
+    <rect x="1398" y="320" width="8"   height="5"   fill="rgba(245,197,24,0.35)"/>
+    <rect x="1410" y="320" width="8"   height="5"   fill="rgba(245,197,24,0.58)"/>
+    <rect x="1386" y="333" width="8"   height="5"   fill="rgba(245,197,24,0.42)"/>
+    <rect x="1410" y="333" width="8"   height="5"   fill="rgba(245,197,24,0.62)"/>
+
+    <!-- ── SOMBRAS LATERAIS (projeção das torres) ── -->
+    <rect x="348"  y="180" width="20"  height="380" fill="rgba(0,0,0,0.35)" rx="0"/>
+    <rect x="598"  y="100" width="25"  height="460" fill="rgba(0,0,0,0.30)" rx="0"/>
+    <rect x="733"  y="160" width="22"  height="400" fill="rgba(0,0,0,0.28)" rx="0"/>
+    <rect x="888"  y="200" width="22"  height="360" fill="rgba(0,0,0,0.25)" rx="0"/>
+    <rect x="1038" y="130" width="26"  height="430" fill="rgba(0,0,0,0.30)" rx="0"/>
+    <rect x="1168" y="220" width="18"  height="340" fill="rgba(0,0,0,0.25)" rx="0"/>
+
+    <!-- ── REFLEXO NO PISO (neblina noturna) ── -->
+    <rect x="0"    y="550" width="1440" height="10" fill="#060A14"/>
+    <!-- reflexos suaves das torres -->
+    <rect x="480"  y="554" width="120" height="6"  fill="rgba(245,197,24,0.06)"/>
+    <rect x="940"  y="554" width="100" height="6"  fill="rgba(245,197,24,0.05)"/>
+    <rect x="260"  y="554" width="90"  height="4"  fill="rgba(245,197,24,0.04)"/>
+    <rect x="640"  y="554" width="95"  height="4"  fill="rgba(245,197,24,0.04)"/>
+
+    <!-- Solo -->
+    <rect x="0" y="558" width="1440" height="2" fill="#1A2235"/>
+
+  </svg>
+
+    <div class="hero-fade"></div>
+
+  <!-- Conteúdo Hero -->
+  <div class="hero-content">
+    <div class="hero-tag"><span class="tag-dot"></span> Faria Lima · São Paulo</div>
+    <h1>
+      Tech premium.<br>
+      Preço que o <em>mercado<br>não pratica.</em>
+    </h1>
+
+    <div class="hero-roast">
+      <p>
+        <span>"</span>Você fecha deal de R$ 2 bilhões mas paga preço cheio no iPhone?
+        Associate de IB ainda anda com <span>iPhone de botão?</span>
+        O P/E do seu celular tá alto demais pro upside que entrega.<span>"</span>
+      </p>
+    </div>
+
+    <p class="hero-sub">
+      iPhone, Garmin e acessórios Apple com preço abaixo de qualquer oferta online.
+      Direto, sem intermediário, sem markup de shopping.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#produtos" class="btn-yellow">Ver produtos</a>
+      <a href="https://wa.me/5511999999999" class="btn-ghost">Chamar no WhatsApp</a>
+    </div>
+
+    <div class="pagamento-aviso">
+      <strong>💳 Pagamento:</strong>&nbsp;somente à vista &nbsp;·&nbsp; <em>Ta duro, dorme.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TICKER ────────────────────────────── -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item">iPhone 16 Pro Max <span class="strip-sep">·</span></span>
+    <span class="strip-item">iPhone 16 <span class="strip-sep">·</span></span>
+    <span class="strip-item">Garmin Fênix 8 <span class="strip-sep">·</span></span>
+    <span class="strip-item">AirPods Pro 2 <span class="strip-sep">·</span></span>
+    <span class="strip-item">MacBook Pro M4 <span class="strip-sep">·</span></span>
+    <span class="strip-item">Apple Watch Ultra 2 <span class="strip-sep">·</span></span>
+    <span class="strip-item">Preço abaixo do mercado <span class="strip-sep">·</span></span>
+    <span class="strip-item">Somente à vista <span class="strip-sep">·</span></span>
+    <!-- repete para loop contínuo -->
+    <span class="strip-item">iPhone 16 Pro Max <span class="strip-sep">·</span></span>
+    <span class="strip-item">iPhone 16 <span class="strip-sep">·</span></span>
+    <span class="strip-item">Garmin Fênix 8 <span class="strip-sep">·</span></span>
+    <span class="strip-item">AirPods Pro 2 <span class="strip-sep">·</span></span>
+    <span class="strip-item">MacBook Pro M4 <span class="strip-sep">·</span></span>
+    <span class="strip-item">Apple Watch Ultra 2 <span class="strip-sep">·</span></span>
+    <span class="strip-item">Preço abaixo do mercado <span class="strip-sep">·</span></span>
+    <span class="strip-item">Somente à vista <span class="strip-sep">·</span></span>
+  </div>
+</div>
+
+<!-- ─── ZONA DE ENTREGA ─── -->
+<section class="zona-section" id="entrega">
+  <div class="zona-inner">
+    <div class="zona-label">📍 Entrega somente no Condado</div>
+    <div class="zona-places">
+      <div class="zona-tag"><span class="zona-dot"></span>Iguatemi</div>
+      <div class="zona-tag"><span class="zona-dot"></span>BTG Pactual</div>
+      <div class="zona-tag"><span class="zona-dot"></span>Itaú BBA</div>
+      <div class="zona-tag"><span class="zona-dot"></span>A Baleia</div>
+      <div class="zona-tag"><span class="zona-dot"></span>JK Iguatemi</div>
+      <div class="zona-tag"><span class="zona-dot"></span>XP Inc.</div>
+      <div class="zona-tag"><span class="zona-dot"></span>Goldman Sachs FL</div>
+      <div class="zona-tag"><span class="zona-dot"></span>Sky Hall</div>
+      <div class="zona-tag"><span class="zona-dot"></span>Faria Lima 3500</div>
+      <span class="zona-etc">e arredores do Condado</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SEÇÃO DE PIADINHAS ─────────────────── -->
+<section class="roast-section">
+  <div class="roast-inner">
+    <div class="sec-eyebrow"><span class="eyebrow-line"></span> Diagnóstico de mercado</div>
+    <div class="sec-title">
+      Você faz DCF com 15 premissas<br>mas não troca o <em>iPhone 11?</em>
+    </div>
+    <div class="roast-grid">
+      <div class="roast-card">
+        <div class="roast-dept">IB · M&amp;A</div>
+        <p>Você estrutura deals de R$ 2 bilhões mas ainda usa o mesmo iPhone do seu primeiro estágio no banco.</p>
+        <p class="punchline">O upside aqui é óbvio — sem modelo de projeção necessário.</p>
+      </div>
+      <div class="roast-card">
+        <div class="roast-dept">Equity Research</div>
+        <p>Você recomenda buy em AAPL no relatório mas usa produto de três ciclos atrás. Não tem consistência no portfólio, colega.</p>
+        <p class="punchline">EBITDA do seu setup atual: negativo.</p>
+      </div>
+      <div class="roast-card">
+        <div class="roast-dept">Associate · VP</div>
+        <p>Seu MD chega na reunião com Watch Ultra 2 no pulso e 16 Pro Max no bolso. Você chega com bateria de 38% e tela trincada.</p>
+        <p class="punchline">Hora de fazer o re-rating do portfólio de gadgets.</p>
+      </div>
+      <div class="roast-card">
+        <div class="roast-dept">Garmin · Performance</div>
+        <p>Você corre na Paulista às 6h antes do morning call e ainda chega no office antes do analista júnior. Seu relógio precisa acompanhar.</p>
+        <p class="punchline">Fênix 8 bate qualquer Polar na FL. Sem discussão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRODUTOS ───────────────────────────── -->
+<section class="produtos-section" id="produtos">
+  <div class="produtos-inner">
+
+    <div class="prod-header-row">
+      <div class="prod-header-left">
+        <div class="sec-eyebrow"><span class="eyebrow-line"></span> Catálogo</div>
+        <div class="sec-title" style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:0;">
+          Os produtos. <em>O preço.</em>
+        </div>
+      </div>
+      <div class="prod-header-right">
+        Preços atualizados diariamente.<br>
+        <strong>Somente à vista.</strong><br>
+        Manda o produto e a versão no WhatsApp.
+      </div>
+    </div>
+
+    <!-- AVISO À VISTA -->
+    <div class="aviso-avista">
+      <span class="aviso-icon">💵</span>
+      <span class="aviso-text">
+        <strong>Pagamento somente à vista</strong> — Pix, dinheiro ou transferência.
+        Parcelado não tem. Cartão não tem. <em>Ta duro, dorme.</em>
+      </span>
+    </div>
+
+    <div class="prod-grid">
+
+      <!-- ════════════════════════════════
+           PRODUTO 1 — iPhone 16 Pro Max
+           EDITAR FOTO: troque o bloco
+           .prod-photo-placeholder por:
+           <img src="iphone16promax.jpg" alt="iPhone 16 Pro Max">
+
+           EDITAR PREÇO: linha "Consulte"
+           ════════════════════════════════ -->
+      <div class="prod-card">
+        <div class="prod-photo">
+          <div class="prod-badge-top">Mais vendido</div>
+          <div class="prod-photo-placeholder">
+            <div class="photo-frame">
+              <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+            </div>
+            <span class="photo-hint">Adicionar foto</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Apple</div>
+          <div class="prod-name">iPhone 16 Pro Max 📱</div>
+          <div class="prod-specs">Chip A18 Pro · Câmera 5x · Titânio · 256 / 512 / 1TB</div>
+          <div class="prod-footer">
+            <div class="prod-price-wrap">
+              <!-- EDITAR PREÇO ABAIXO -->
+              <span class="prod-price">Consulte</span>
+              <span class="prod-price-note">preço do dia · à vista</span>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Quero%20o%20iPhone%2016%20Pro%20Max.%20Qual%20o%20pre%C3%A7o%20hoje%3F" class="prod-wpp-btn">Quero esse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════
+           PRODUTO 2 — iPhone 16
+           ════════════════════════════════ -->
+      <div class="prod-card">
+        <div class="prod-photo">
+          <div class="prod-photo-placeholder">
+            <div class="photo-frame">
+              <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg>
+            </div>
+            <span class="photo-hint">Adicionar foto</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Apple</div>
+          <div class="prod-name">iPhone 16 📱</div>
+          <div class="prod-specs">Chip A18 · Câmera nova · 128 / 256 / 512GB</div>
+          <div class="prod-footer">
+            <div class="prod-price-wrap">
+              <!-- EDITAR PREÇO ABAIXO -->
+              <span class="prod-price">Consulte</span>
+              <span class="prod-price-note">preço do dia · à vista</span>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Quero%20o%20iPhone%2016.%20Qual%20o%20pre%C3%A7o%20hoje%3F" class="prod-wpp-btn">Quero esse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════
+           PRODUTO 3 — Garmin Fênix 8
+           ════════════════════════════════ -->
+      <div class="prod-card">
+        <div class="prod-photo">
+          <div class="prod-photo-placeholder">
+            <div class="photo-frame">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="4" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="22" stroke-linecap="round"/></svg>
+            </div>
+            <span class="photo-hint">Adicionar foto</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Garmin</div>
+          <div class="prod-name">Garmin Fênix 8 / Epix Pro ⌚</div>
+          <div class="prod-specs">GPS multiesporte · AMOLED · Bateria 16 dias · Importado</div>
+          <div class="prod-footer">
+            <div class="prod-price-wrap">
+              <!-- EDITAR PREÇO ABAIXO -->
+              <span class="prod-price">Consulte</span>
+              <span class="prod-price-note">preço do dia · à vista</span>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Quero%20o%20Garmin%20Fenix%208.%20Qual%20o%20pre%C3%A7o%20hoje%3F" class="prod-wpp-btn">Quero esse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════
+           PRODUTO 4 — AirPods Pro 2
+           ════════════════════════════════ -->
+      <div class="prod-card">
+        <div class="prod-photo">
+          <div class="prod-photo-placeholder">
+            <div class="photo-frame">
+              <svg viewBox="0 0 24 24"><ellipse cx="9" cy="12" rx="3" ry="5"/><ellipse cx="15" cy="12" rx="3" ry="5"/><path d="M6 12 Q6 5 12 5 Q18 5 18 12" fill="none"/></svg>
+            </div>
+            <span class="photo-hint">Adicionar foto</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Apple</div>
+          <div class="prod-name">AirPods Pro 2 🎧</div>
+          <div class="prod-specs">Chip H2 · Noise Cancelling · USB-C · Cancela até seu MD</div>
+          <div class="prod-footer">
+            <div class="prod-price-wrap">
+              <!-- EDITAR PREÇO ABAIXO -->
+              <span class="prod-price">Consulte</span>
+              <span class="prod-price-note">preço do dia · à vista</span>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Quero%20o%20AirPods%20Pro%202.%20Qual%20o%20pre%C3%A7o%20hoje%3F" class="prod-wpp-btn">Quero esse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════
+           PRODUTO 5 — MacBook Pro M4
+           ════════════════════════════════ -->
+      <div class="prod-card">
+        <div class="prod-photo">
+          <div class="prod-photo-placeholder">
+            <div class="photo-frame">
+              <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><line x1="8" y1="19" x2="16" y2="19"/><line x1="12" y1="19" x2="12" y2="21"/></svg>
+            </div>
+            <span class="photo-hint">Adicionar foto</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Apple</div>
+          <div class="prod-name">MacBook Pro M4 💻</div>
+          <div class="prod-specs">Chip M4 · 14" ou 16" · Bloomberg + Excel + Spotify juntos</div>
+          <div class="prod-footer">
+            <div class="prod-price-wrap">
+              <!-- EDITAR PREÇO ABAIXO -->
+              <span class="prod-price">Consulte</span>
+              <span class="prod-price-note">preço do dia · à vista</span>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Quero%20o%20MacBook%20Pro%20M4.%20Qual%20o%20pre%C3%A7o%20hoje%3F" class="prod-wpp-btn">Quero esse</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════
+           PRODUTO 6 — Apple Watch Ultra 2
+           ════════════════════════════════ -->
+      <div class="prod-card">
+        <div class="prod-photo">
+          <div class="prod-photo-placeholder">
+            <div class="photo-frame">
+              <svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="3"/><line x1="9" y1="2" x2="15" y2="2"/><line x1="9" y1="22" x2="15" y2="22"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <span class="photo-hint">Adicionar foto</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Apple</div>
+          <div class="prod-name">Apple Watch Ultra 2 ⌚</div>
+          <div class="prod-specs">Titânio · GPS Dual · 60h bateria · O relógio da Faria Lima</div>
+          <div class="prod-footer">
+            <div class="prod-price-wrap">
+              <!-- EDITAR PREÇO ABAIXO -->
+              <span class="prod-price">Consulte</span>
+              <span class="prod-price-note">preço do dia · à vista</span>
+            </div>
+            <a href="https://wa.me/5511999999999?text=Quero%20o%20Apple%20Watch%20Ultra%202.%20Qual%20o%20pre%C3%A7o%20hoje%3F" class="prod-wpp-btn">Quero esse</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /prod-grid -->
+
+    <!-- ─── BOTÃO WHATSAPP GRANDE ──── -->
+    <div class="wpp-block">
+      <div class="wpp-block-text">
+        <h3>Achou o que queria? <em>Me chama.</em></h3>
+        <p>Manda o produto, a versão e a capacidade. Respondo com o preço do dia em minutos.</p>
+        <div class="avista-note">💵 Somente à vista — Pix ou transferência. Ta duro, dorme.</div>
+      </div>
+      <a href="https://wa.me/5511999999999?text=Oi!%20Vi%20o%20site%20do%20Estag%20dos%20iPhones%20e%20quero%20saber%20o%20pre%C3%A7o%20de%20um%20produto" class="wpp-big">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── POR QUE NÓS ───────────────────────── -->
+<section class="pilares-section" id="por-que">
+  <div class="pilares-inner">
+    <div class="sec-eyebrow"><span class="eyebrow-line"></span> A tese</div>
+    <div class="sec-title">Simples. <em>Direto. Mais barato.</em></div>
+    <div class="pilares-grid">
+      <div class="pilar">
+        <div class="pilar-num">01</div>
+        <h3>Preço abaixo do mercado</h3>
+        <p>Bato qualquer oferta online. Manda o print se achar mais barato — ajusto na hora.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-num">02</div>
+        <h3>Negociação direta</h3>
+        <p>Sem loja, sem overhead. O que eu economizo em estrutura vai pro seu desconto.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-num">03</div>
+        <h3>Produto original</h3>
+        <p>Procedência garantida, sem paralelo, sem surpresa no pós-compra. Original ou dinheiro de volta.</p>
+      </div>
+      <div class="pilar">
+        <div class="pilar-num">04</div>
+        <h3>Entrega rápida</h3>
+        <p>Deal fechado hoje, produto na mão em até 24h. Sem prazo de e-commerce, sem rastreio que não atualiza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ─────────────────────────── -->
+<section class="cta-section">
+
+  <!-- Skyline decorativo no CTA -->
+  <svg class="cta-skyline" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0"    y="130" width="52"  height="170" fill="#1A1A1A"/>
+    <rect x="48"   y="90"  width="38"  height="210" fill="#161616"/>
+    <rect x="82"   y="150" width="44"  height="150" fill="#1A1A1A"/>
+    <rect x="122"  y="100" width="55"  height="200" fill="#151515"/>
+    <rect x="173"  y="60"  width="70"  height="240" fill="#111111"/>
+    <rect x="239"  y="110" width="40"  height="190" fill="#161616"/>
+    <rect x="275"  y="70"  width="80"  height="230" fill="#0E0E0E"/>
+    <rect x="351"  y="130" width="45"  height="170" fill="#161616"/>
+    <rect x="392"  y="50"  width="90"  height="250" fill="#0C0C0C"/>
+    <rect x="478"  y="100" width="50"  height="200" fill="#141414"/>
+    <rect x="524"  y="80"  width="65"  height="220" fill="#111111"/>
+    <rect x="585"  y="120" width="40"  height="180" fill="#181818"/>
+    <rect x="621"  y="60"  width="85"  height="240" fill="#0E0E0E"/>
+    <rect x="702"  y="90"  width="55"  height="210" fill="#131313"/>
+    <rect x="753"  y="140" width="35"  height="160" fill="#1A1A1A"/>
+    <rect x="784"  y="70"  width="75"  height="230" fill="#0E0E0E"/>
+    <rect x="855"  y="100" width="50"  height="200" fill="#141414"/>
+    <rect x="901"  y="40"  width="100" height="260" fill="#0A0A0A"/>
+    <rect x="997"  y="110" width="45"  height="190" fill="#151515"/>
+    <rect x="1038" y="80"  width="60"  height="220" fill="#111111"/>
+    <rect x="1094" y="130" width="40"  height="170" fill="#1A1A1A"/>
+    <rect x="1130" y="60"  width="80"  height="240" fill="#0C0C0C"/>
+    <rect x="1206" y="90"  width="55"  height="210" fill="#131313"/>
+    <rect x="1257" y="110" width="65"  height="190" fill="#141414"/>
+    <rect x="1318" y="70"  width="50"  height="230" fill="#111111"/>
+    <rect x="1364" y="120" width="76"  height="180" fill="#161616"/>
+  </svg>
+
+  <h2>Pronto pro <em>upgrade?</em></h2>
+  <p>Me chama no WhatsApp com o produto e a versão.</p>
+  <div class="cta-avista">💵 Somente à vista · Pix ou transferência · Ta duro, dorme.</div>
+
+  <a href="https://wa.me/5511999999999?text=Oi!%20Vi%20o%20site%20do%20Estag%20dos%20iPhones%20e%20quero%20negociar" class="wpp-big" style="display:inline-flex;position:relative;z-index:1;">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Chamar no WhatsApp
+  </a>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────── -->
+<footer>
+  <div class="footer-logo">Estag dos <span>iPhones</span></div>
+  <p>São Paulo · Faria Lima · Tech premium · Somente à vista</p>
+</footer>
+
+</body>
+</html>
